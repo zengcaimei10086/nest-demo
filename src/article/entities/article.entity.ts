@@ -4,7 +4,7 @@ import { Comment } from '../../comment/entities/comment.entity';
 import { Category } from '../../category/entities/category.entity';
 
 @Entity()
-export class ArticleEntity {
+export class article {
   @PrimaryGeneratedColumn()
   id: number;
 

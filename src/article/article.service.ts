@@ -5,15 +5,15 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { ArticleEntity } from './entities/article.entity';
+import { article } from './entities/article.entity';
 import { CreateArticleDto } from './dto/create-article.dto';
 import { UpdateArticleDto } from './dto/update-article.dto';
 
 @Injectable()
 export class ArticleService {
   constructor(
-    @InjectRepository(ArticleEntity)
-    private readonly articleRepo: Repository<ArticleEntity>,
+    @InjectRepository(article)
+    private readonly articleRepo: Repository<article>,
   ) {}
 
   // 1. 创建文章

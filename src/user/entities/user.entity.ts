@@ -6,7 +6,7 @@ import {
   UpdateDateColumn,
   OneToMany, // 加这个
 } from 'typeorm';
-import { ArticleEntity } from '../../article/entities/article.entity'; // 加这个
+import { article } from '../../article/entities/article.entity'; // 加这个
 
 @Entity('user')
 export class User {
@@ -23,8 +23,8 @@ export class User {
   password: string;
 
   // ====================== 加这一段 ======================
-  @OneToMany(() => ArticleEntity, (article) => article.author)
-  articles: ArticleEntity[];
+  @OneToMany(() => article, (article) => article.author)
+  articles: article[];
   // ======================================================
 
   @CreateDateColumn()
