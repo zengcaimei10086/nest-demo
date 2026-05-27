@@ -7,10 +7,12 @@ export class Comment {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
+  @Column('text')
   content: string;
 
-  @ManyToOne(() => ArticleEntity, (article) => article.comments)
+  @ManyToOne(() => ArticleEntity, (article) => article.comments,{
+    onDelete: 'CASCADE' // 👈 关键：删文章 → 自动删评论
+  })
   article: ArticleEntity;
 
   @ManyToOne(() => User)
