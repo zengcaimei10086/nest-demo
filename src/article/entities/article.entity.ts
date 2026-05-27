@@ -11,8 +11,13 @@ export class Article {
   @Column()
   title: string;
 
+  // 富文本正文（包含图片img标签）
   @Column({ type: 'text' })
   content: string;
+
+  // 新增：文章封面图URL（选填）
+  @Column({ nullable: true })
+  coverImg: string;
 
   @ManyToOne(() => User, (user) => user.articles)
   author: User;

@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { ArticleModule } from './article/article.module';
 import { CategoryModule } from './category/category.module';
 import { CommentModule } from './comment/comment.module';
+import { UploadModule } from './upload/upload.module'; 
 @Module({
   imports: [
     // MySQL + TypeORM
@@ -33,6 +34,7 @@ import { CommentModule } from './comment/comment.module';
     ArticleModule,
     CategoryModule,
     CommentModule,
+    UploadModule
   ],
   controllers: [AppController],
   providers: [AppService],

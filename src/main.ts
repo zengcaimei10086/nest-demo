@@ -2,22 +2,28 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { join } from 'path';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // 全局校验
+  // 全局参数校验
   app.useGlobalPipes(new ValidationPipe());
-
-  // 跨域（可选）
   app.enableCors();
 
-  // ====================== Swagger + JWT 配置 ======================
+  // 配置静态资源：访问 /uploads 映射到本地 uploads 文件夹（图片直接通过URL访问）
+  app.useStaticAssets(join(__dirname, '..', 'uploads'), {
+    prefix: '/uploads',
+  });
+
+
+
+  // Swagger + JWT 配置
   const config = new DocumentBuilder()
-    .setTitle('NestJS 用户登录 + CRUD')
-    .setDescription('完整后端接口文档')
+    .setTitle('个人博客 API')
+    .setDescription('支持文章+图片上传')
     .setVersion('1.0')
-    // 👇 关键：这里加 JWT 授权配置
     .addBearerAuth(
       {
         type: 'http',
@@ -27,13 +33,12 @@ async function bootstrap() {
         description: '输入 JWT 令牌',
         in: 'header',
       },
-      'JWT-auth', // 这个名字要记住
+      'JWT-auth',
     )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
-  // =================================================================
 
   await app.listen(3000);
   console.log('服务启动：http://localhost:3000');
