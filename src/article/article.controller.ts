@@ -1,8 +1,20 @@
-import { Controller, Post, Body, Get, Param, Delete, Patch, UseGuards, Request } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Patch,
+  Delete,
+  UseGuards,
+  Request,
+  Query,
+} from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ArticleService } from './article.service';
 import { CreateArticleDto } from './dto/create-article.dto';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { UpdateArticleDto } from './dto/update-article.dto';
 
 @ApiTags('文章')
 @ApiBearerAuth('JWT-auth')
@@ -10,31 +22,42 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 export class ArticleController {
   constructor(private readonly service: ArticleService) {}
 
-  @UseGuards(JwtAuthGuard)
+  // 创建文章
   @Post()
+  @UseGuards(JwtAuthGuard)
   create(@Body() dto: CreateArticleDto, @Request() req) {
     return this.service.create(dto, req.user.userId);
   }
 
+  // 文章列表（带分页）
   @Get()
-  findAll() {
-    return this.service.findAll();
+  findAll(@Query('page') page = 1, @Query('limit') limit = 10) {
+    return this.service.findAll(+page, +limit);
   }
 
+  // 单篇详情
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.service.findOne(+id);
   }
 
-  @UseGuards(JwtAuthGuard)
+  // 修改文章（仅作者）
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: CreateArticleDto) {
-    return this.service.update(+id, dto);
+  @UseGuards(JwtAuthGuard)
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateArticleDto,
+    @Request() req, // 从请求中获取当前登录用户
+  ) {
+    // 关键：多传 req.user.userId 给 service
+    return this.service.update(+id, dto, req.user.userId);
   }
 
-  @UseGuards(JwtAuthGuard)
+  // 删除文章（仅作者）
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.service.remove(+id);
+  @UseGuards(JwtAuthGuard)
+  remove(@Param('id') id: string, @Request() req) {
+    // 关键：多传 req.user.userId 给 service
+    return this.service.remove(+id, req.user.userId);
   }
 }

@@ -1,5 +1,5 @@
 import { Entity, Column, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
-import { Article } from '../../article/entities/article.entity';
+import { ArticleEntity } from '../../article/entities/article.entity';
 
 @Entity()
 export class Category {
@@ -9,6 +9,6 @@ export class Category {
   @Column()
   name: string;
 
-  @OneToMany(() => Article, (article) => article.category)
-  articles: Article[];
+  @OneToMany(() => ArticleEntity, (article) => article.category)
+  articles: ArticleEntity[];
 }
