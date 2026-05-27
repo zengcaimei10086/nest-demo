@@ -4,7 +4,9 @@ import {
   PrimaryGeneratedColumn,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany, // 加这个
 } from 'typeorm';
+import { Article } from '../../article/entities/article.entity'; // 加这个
 
 @Entity('user')
 export class User {
@@ -18,7 +20,12 @@ export class User {
   email: string;
 
   @Column()
-  password: string; // 存 bcrypt 哈希
+  password: string;
+
+  // ====================== 加这一段 ======================
+  @OneToMany(() => Article, (article) => article.author)
+  articles: Article[];
+  // ======================================================
 
   @CreateDateColumn()
   createdAt: Date;

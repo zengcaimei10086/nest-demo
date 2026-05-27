@@ -5,6 +5,9 @@ import { UserModule } from './user/user.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthModule } from './auth/auth.module';
+import { ArticleModule } from './article/article.module';
+import { CategoryModule } from './category/category.module';
+import { CommentModule } from './comment/comment.module';
 @Module({
   imports: [
     // MySQL + TypeORM
@@ -27,6 +30,9 @@ import { AuthModule } from './auth/auth.module';
     }),
     UserModule,
     AuthModule, // 加这行
+    ArticleModule,
+    CategoryModule,
+    CommentModule,
   ],
   controllers: [AppController],
   providers: [AppService],

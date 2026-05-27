@@ -6,9 +6,11 @@ import { LoginDto } from './dto/login.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 // 👇 加这一行！
-import { ApiBearerAuth } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 // 👇 再加这一行！
+@ApiTags('用户')
+
 @ApiBearerAuth('JWT-auth')
 
 @Controller('user')
