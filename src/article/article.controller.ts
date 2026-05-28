@@ -17,6 +17,7 @@ import { CreateArticleDto } from './dto/create-article.dto';
 import { UpdateArticleDto } from './dto/update-article.dto';
 import { PaginationDto } from './dto/pagination.dto';
 import { ViewCountService } from './viewCount.service';
+import { LimitGuard } from '../limit/limit.guard'; // 引入
 @ApiTags('文章')
 // @ApiBearerAuth('JWT-auth')
 @Controller('article')
@@ -43,6 +44,7 @@ export class ArticleController {
 
   // 单篇详情
   @Get('detail/:id')
+  @UseGuards(LimitGuard)
   @ApiOperation({ summary: '获取文章详情（增加访问量）' })
   async findOne(@Param('id') id: string) {
     console.log('🔥 findOne 被调用了，id:', id, 'service:', this.viewCountService);

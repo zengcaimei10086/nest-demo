@@ -50,4 +50,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   async onModuleDestroy() {
     await this.quit();
   }
+  async expire(key: string, seconds: number) {
+    return this.client.expire(key, seconds);
+  }
 }
