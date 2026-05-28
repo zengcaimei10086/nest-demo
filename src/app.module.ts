@@ -9,6 +9,8 @@ import { ArticleModule } from './article/article.module';
 import { CategoryModule } from './category/category.module';
 import { CommentModule } from './comment/comment.module';
 import { UploadModule } from './upload/upload.module'; 
+import { ScheduleModule } from '@nestjs/schedule';
+import { RedisModule } from './redis/redis.module';
 @Module({
   imports: [
     // MySQL + TypeORM
@@ -34,7 +36,9 @@ import { UploadModule } from './upload/upload.module';
     ArticleModule,
     CategoryModule,
     CommentModule,
-    UploadModule
+    UploadModule,
+    ScheduleModule.forRoot(),
+    RedisModule,
   ],
   controllers: [AppController],
   providers: [AppService],

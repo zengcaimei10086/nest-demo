@@ -33,4 +33,8 @@ export class article {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+   // 新增：阅读量字段，默认 0
+  @Column({ default: 0, comment: '文章阅读量' })
+  viewCount: number;
 }

@@ -16,12 +16,12 @@ import { ArticleService } from './article.service';
 import { CreateArticleDto } from './dto/create-article.dto';
 import { UpdateArticleDto } from './dto/update-article.dto';
 import { PaginationDto } from './dto/pagination.dto';
-
+import { ViewCountService } from './viewCount.service';
 @ApiTags('文章')
 @ApiBearerAuth('JWT-auth')
 @Controller('article')
 export class ArticleController {
-  constructor(private readonly service: ArticleService) {}
+  constructor(private readonly service: ArticleService, private readonly ViewCountService: ViewCountService) {}
 
   // 创建文章
   @Post()
@@ -39,7 +39,8 @@ export class ArticleController {
 
   // 单篇详情
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  async findOne(@Param('id') id: string) {
+     await this.ViewCountService.incr(+id);
     return this.service.findOne(+id);
   }
 
