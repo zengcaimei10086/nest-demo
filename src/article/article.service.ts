@@ -21,6 +21,8 @@ export class ArticleService {
     const article = this.articleRepo.create({
       ...dto,
       author: { id: userId }, // 关联当前登录用户为作者
+      // 关键：把 categoryId 转成关联对象
+      category: { id: dto.categoryId },
     });
     return await this.articleRepo.save(article);
   }
