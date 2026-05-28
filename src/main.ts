@@ -10,7 +10,13 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   // 全局参数校验
-  app.useGlobalPipes(new ValidationPipe());
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,
+    transform: true, // 自动把 query 里的 string 转成 number
+    transformOptions: {
+      enableImplicitConversion: true,
+    },
+  }));
   app.enableCors();
 
   // 配置静态资源：访问 /uploads 映射到本地 uploads 文件夹（图片直接通过URL访问）

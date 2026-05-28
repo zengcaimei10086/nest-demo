@@ -14,11 +14,13 @@ export class ViewCountService {
   ) {}
 
   async incr(articleId: number) {
+    const key = `article:view:${articleId}`;
+    console.log('📝 准备写入 Redis:', key);
     try {
-      const key = `article:view:${articleId}`;
-      await this.redis.incr(key);
+      const count = await this.redis.incr(key);
+      console.log('✅ Redis 写入成功:', key, '当前值:', count);
     } catch (e) {
-      console.error('[ViewCount] incr error', e);
+      console.error('❌ Redis 写入失败:', key, e);
     }
   }
 
@@ -59,7 +61,7 @@ export class ViewCountService {
         await this.articleRepo.increment(
           { id: Number(articleIdStr) },
           'viewCount',
-          viewCount
+          viewCount,
         );
         await this.redis.del(key);
       } catch (e) {

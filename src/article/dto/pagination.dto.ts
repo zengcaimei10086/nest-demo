@@ -1,4 +1,4 @@
-import { IsInt, IsOptional, Min } from 'class-validator';
+import { IsOptional, IsInt, Min } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class PaginationDto {
@@ -6,11 +6,11 @@ export class PaginationDto {
   @IsOptional()
   @IsInt()
   @Min(1)
-  page?: number = 1;
+  page: number = 1;
 
   @ApiProperty({ description: '每页条数', required: false, default: 10 })
   @IsOptional()
   @IsInt()
   @Min(1)
-  limit?: number = 10;
+  limit: number = 10;
 }

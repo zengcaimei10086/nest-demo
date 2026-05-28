@@ -1,4 +1,4 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import Redis from 'ioredis';
 
 @Injectable()
@@ -10,20 +10,20 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       host: '127.0.0.1',
       port: 6379,
       db: 0,
-      // 关键配置，解决小皮面板 Redis 不稳定问题
+
+      // 只保留兼容所有版本的配置
       retryStrategy: (times) => Math.min(times * 1000, 5000),
       lazyConnect: false,
       connectTimeout: 10000,
       maxRetriesPerRequest: 3,
     });
 
-    // 监听错误，打印详细日志
-    this.client.on('error', (err) => {
-      console.error('[Redis] 连接错误:', err.message);
+    this.client.on('ready', () => {
+      console.log('✅ Redis 连接成功！');
     });
 
-    this.client.on('ready', () => {
-      console.log('[Redis] 连接成功！');
+    this.client.on('error', (err) => {
+      console.error('❌ Redis 连接错误:', err.message);
     });
   }
 
@@ -43,7 +43,11 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     return this.client.del(key);
   }
 
-  async onModuleDestroy() {
+  async quit() {
     await this.client.quit();
+  }
+
+  async onModuleDestroy() {
+    await this.quit();
   }
 }
