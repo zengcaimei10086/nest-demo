@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, UseGuards } from '@nestjs/common';
+import { Controller, Post, Body, Get, UseGuards, Delete, Param } from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -22,4 +22,12 @@ export class CategoryController {
   findAll() {
     return this.service.findAll();
   }
+
+  // 删除分类
+  @UseGuards(JwtAuthGuard)
+    @Delete(':id')
+    @ApiOperation({ summary: '删除分类（管理员）' })
+    remove(@Param('id') id: string) {
+      return this.service.remove(+id);
+    }
 }

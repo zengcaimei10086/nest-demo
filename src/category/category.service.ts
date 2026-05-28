@@ -18,4 +18,10 @@ export class CategoryService {
   findAll() {
     return this.repo.find();
   }
+
+  // 删除分类
+  async remove(id: number) {
+    await this.repo.delete(id);
+    return { message: '删除成功' };
+  }
 }
