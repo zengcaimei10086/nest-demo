@@ -28,6 +28,7 @@ export class ArticleController {
 
   // 创建文章
   @Post()
+  @ApiOperation({ summary: '创建文章' })
   @UseGuards(JwtAuthGuard)
   create(@Body() dto: CreateArticleDto, @Request() req) {
     return this.service.create(dto, req.user.userId);
@@ -42,6 +43,7 @@ export class ArticleController {
 
   // 单篇详情
   @Get('detail/:id')
+  @ApiOperation({ summary: '获取文章详情（增加访问量）' })
   async findOne(@Param('id') id: string) {
     console.log('🔥 findOne 被调用了，id:', id, 'service:', this.viewCountService);
     await this.viewCountService.incr(+id);
@@ -51,6 +53,7 @@ export class ArticleController {
   // 修改文章（仅作者）
   @Patch(':id')
   @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: '修改文章（仅作者）' })
   update(
     @Param('id') id: string,
     @Body() dto: UpdateArticleDto,
@@ -62,6 +65,7 @@ export class ArticleController {
 
   // 删除文章（仅作者）
   @Delete(':id')
+  @ApiOperation({ summary: '删除文章（仅作者）' })
   @UseGuards(JwtAuthGuard)
   remove(@Param('id') id: string, @Request() req) {
     // 关键：多传 req.user.userId 给 service

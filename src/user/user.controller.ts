@@ -6,7 +6,7 @@ import { LoginDto } from './dto/login.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 // 👇 加这一行！
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
 
 // 👇 再加这一行！
 @ApiTags('用户')
@@ -18,35 +18,41 @@ export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post('register')
+  @ApiOperation({ summary: '用户注册' })
   register(@Body() dto: CreateUserDto) {
     return this.userService.register(dto);
   }
 
   @Post('login')
+  @ApiOperation({ summary: '用户登录' })
   login(@Body() dto: LoginDto) {
     return this.userService.login(dto);
   }
 
   @UseGuards(JwtAuthGuard)
   @Get()
+  @ApiOperation({ summary: '获取所有用户（管理员）' })
   findAll() {
     return this.userService.findAll();
   }
 
   @UseGuards(JwtAuthGuard)
   @Get(':id')
+  @ApiOperation({ summary: '获取用户详情（管理员）' })
   findOne(@Param('id') id: string) {
     return this.userService.findOne(+id);
   }
 
   @UseGuards(JwtAuthGuard)
   @Patch(':id')
+  @ApiOperation({ summary: '修改用户（管理员）' })
   update(@Param('id') id: string, @Body() dto: UpdateUserDto) {
     return this.userService.update(+id, dto);
   }
 
   @UseGuards(JwtAuthGuard)
   @Delete(':id')
+  @ApiOperation({ summary: '删除用户（管理员）' })
   remove(@Param('id') id: string) {
     return this.userService.remove(+id);
   }
