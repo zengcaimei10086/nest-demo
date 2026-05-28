@@ -29,12 +29,19 @@ export class ArticleService {
 
   // 2. 文章列表（分页+倒序）
   async findAll(page = 1, limit = 10) {
-    return await this.articleRepo.find({
-      relations: ['author'], // 带出作者信息
+    const [list, total] = await this.articleRepo.findAndCount({
+      relations: ['author'],
       skip: (page - 1) * limit,
       take: limit,
       order: { createdAt: 'DESC' },
     });
+    return {
+      list,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
   }
 
   // 3. 单篇详情

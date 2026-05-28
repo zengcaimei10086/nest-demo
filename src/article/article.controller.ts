@@ -10,11 +10,12 @@ import {
   Request,
   Query,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ArticleService } from './article.service';
 import { CreateArticleDto } from './dto/create-article.dto';
 import { UpdateArticleDto } from './dto/update-article.dto';
+import { PaginationDto } from './dto/pagination.dto';
 
 @ApiTags('文章')
 @ApiBearerAuth('JWT-auth')
@@ -31,8 +32,9 @@ export class ArticleController {
 
   // 文章列表（带分页）
   @Get()
-  findAll(@Query('page') page = 1, @Query('limit') limit = 10) {
-    return this.service.findAll(+page, +limit);
+  @ApiOperation({ summary: '获取文章列表（分页）' })
+  findAll(@Query() dto: PaginationDto) {
+    return this.service.findAll(dto.page, dto.limit);
   }
 
   // 单篇详情
