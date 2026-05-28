@@ -53,4 +53,19 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   async expire(key: string, seconds: number) {
     return this.client.expire(key, seconds);
   }
+
+  // 存缓存（带过期时间）
+  async set(key: string, value: any, seconds?: number) {
+    if (seconds) {
+      return this.client.set(key, JSON.stringify(value), 'EX', seconds);
+    }
+    return this.client.set(key, JSON.stringify(value));
+  }
+
+  // 取缓存
+  async get(key: string) {
+    const data = await this.client.get(key);
+    if (!data) return null;
+    return JSON.parse(data);
+  }
 }
