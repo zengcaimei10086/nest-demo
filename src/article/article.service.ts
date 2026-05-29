@@ -4,16 +4,17 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { article } from './entities/article.entity';
+import { Repository, ILike } from 'typeorm';
+import { Article } from './entities/article.entity';
 import { CreateArticleDto } from './dto/create-article.dto';
 import { UpdateArticleDto } from './dto/update-article.dto';
 import { RedisService } from '../redis/redis.service';
+import { PaginationDto } from './dto/pagination.dto';
 @Injectable()
 export class ArticleService {
   constructor(
-    @InjectRepository(article)
-    private readonly articleRepo: Repository<article>,
+    @InjectRepository(Article)
+    private readonly articleRepo: Repository<Article>,
     private readonly redisService: RedisService,
   ) {}
 
@@ -29,19 +30,33 @@ export class ArticleService {
   }
 
   // 2. 文章列表（分页+倒序）
-  async findAll(page = 1, limit = 10) {
-    const cacheKey = `article:list:${page}:${limit}`;
+  async findAll(dto: PaginationDto) {
+    const {
+      page = 1,
+      limit = 10,
+      keyword = '',
+      orderBy = 'createdAt', // 默认按创建时间排序
+      order = 'DESC',
+    } = dto;
+    const cacheKey = `article:list:${page}:${limit}:${keyword}:${orderBy}:${order}`;
     // 1. 先从 Redis 拿缓存
     const cacheData = await this.redisService.get(cacheKey);
     if (cacheData) {
       console.log('✅ 从 Redis 缓存返回数据');
       return cacheData;
     }
+    // 1. 安全排序：只允许这两个字段
+    const allowFields = ['createdAt', 'viewCount'];
+    const sortField = allowFields.includes(orderBy) ? orderBy : 'createdAt';
+
+    // 2. 动态 where：有关键词就模糊匹配 title
+    const where = keyword ? { title: ILike(`%${keyword}%`) } : {};
     const [list, total] = await this.articleRepo.findAndCount({
       relations: ['author'],
+      where,
       skip: (page - 1) * limit,
       take: limit,
-      order: { createdAt: 'DESC' },
+      order: { [sortField]: order },
     });
     const result = {
       list,

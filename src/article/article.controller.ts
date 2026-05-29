@@ -17,7 +17,7 @@ import { CreateArticleDto } from './dto/create-article.dto';
 import { UpdateArticleDto } from './dto/update-article.dto';
 import { PaginationDto } from './dto/pagination.dto';
 import { ViewCountService } from './viewCount.service';
-import { LimitGuard } from '../limit/limit.guard'; // 引入
+import { LimitGuard } from '../limit/limit.guard';
 @ApiTags('文章')
 // @ApiBearerAuth('JWT-auth')
 @Controller('article')
@@ -39,7 +39,7 @@ export class ArticleController {
   @Get()
   @ApiOperation({ summary: '获取文章列表（分页）' })
   findAll(@Query() dto: PaginationDto) {
-    return this.service.findAll(dto.page, dto.limit);
+    return this.service.findAll(dto);
   }
 
   // 单篇详情

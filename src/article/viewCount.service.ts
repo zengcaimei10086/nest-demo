@@ -3,14 +3,14 @@ import { Cron } from '@nestjs/schedule';
 import { RedisService } from '../redis/redis.service';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { article } from './entities/article.entity';
+import { Article } from './entities/article.entity';
 
 @Injectable()
 export class ViewCountService {
   constructor(
     private readonly redis: RedisService,
-    @InjectRepository(article)
-    private readonly articleRepo: Repository<article>,
+    @InjectRepository(Article)
+    private readonly articleRepo: Repository<Article>,
   ) {}
 
   async incr(articleId: number) {

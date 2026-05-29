@@ -1,5 +1,5 @@
 import { Entity, Column, PrimaryGeneratedColumn, ManyToOne } from 'typeorm';
-import { article } from '../../article/entities/article.entity';
+import { Article } from '../../article/entities/article.entity';
 import { User } from '../../user/entities/user.entity';
 
 @Entity()
@@ -10,10 +10,10 @@ export class Comment {
   @Column('text')
   content: string;
 
-  @ManyToOne(() => article, (article) => article.comments,{
+  @ManyToOne(() => Article, (article) => article.comments,{
     onDelete: 'CASCADE' // 👈 关键：删文章 → 自动删评论
   })
-  article: article;
+  article: Article;
 
   @ManyToOne(() => User)
   user: User;
