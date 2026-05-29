@@ -6,9 +6,14 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { join } from 'path';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 import { GlobalExceptionFilter } from './common/filters/exception.filter';
+import { LoggerMiddleware } from './middleware/logger.middleware';
+import { AllExceptionsFilter } from './filters/all-exceptions.filter';
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-
+   // 全局日志
+  app.use(new LoggerMiddleware().use);
+   // 全局异常过滤
+  app.useGlobalFilters(new AllExceptionsFilter());
   // 全局参数校验
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,
