@@ -8,12 +8,16 @@ import { AuthModule } from './auth/auth.module';
 import { ArticleModule } from './article/article.module';
 import { CategoryModule } from './category/category.module';
 import { CommentModule } from './comment/comment.module';
-import { UploadModule } from './upload/upload.module'; 
+import { UploadModule } from './upload/upload.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { RedisModule } from './redis/redis.module';
 import { LoggerMiddleware } from './middleware/logger.middleware';
 import { BullModule } from '@nestjs/bullmq';
 import { MailModule } from './mail/mail.module';
+import { TaskService } from './task/task.service';
+import { BackupService } from './task/backup.service';
+import { CleanService } from './task/clean.service';
+
 @Module({
   imports: [
     // MySQL + TypeORM
@@ -42,7 +46,7 @@ import { MailModule } from './mail/mail.module';
     UploadModule,
     ScheduleModule.forRoot(),
     RedisModule,
-     // 连接 Redis 并开启消息队列
+    // 连接 Redis 并开启消息队列
     BullModule.forRoot({
       connection: {
         host: '127.0.0.1',
@@ -52,7 +56,7 @@ import { MailModule } from './mail/mail.module';
     MailModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, TaskService, BackupService, CleanService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

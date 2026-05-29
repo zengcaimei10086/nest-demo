@@ -17,5 +17,9 @@ import { MailModule } from '../mail/mail.module'; // ✅ 导入 MailModule
   ],
   controllers: [UserController],
   providers: [UserService],
+  exports: [
+    UserService,
+    TypeOrmModule, // ✅ 必须加这一行！！！
+  ],
 })
 export class UserModule {}
