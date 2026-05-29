@@ -5,6 +5,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { LoginDto } from './dto/login.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AdminGuard } from '../auth/admin.guard'; // 引入
+import { MailService } from '../mail/mail.service'; // 👈 引入邮件服务
 // 👇 加这一行！
 import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
 
@@ -15,7 +16,19 @@ import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
 
 @Controller('user')
 export class UserController {
-  constructor(private readonly userService: UserService) {}
+  constructor(private readonly userService: UserService, private readonly mailService: MailService,) {}
+
+  // 测试消息队列发送邮件（你要的接口）
+  // ==========================================
+  @Get('test-mail')
+  @ApiOperation({ summary: '测试发送邮件（管理员）' })
+  async testMail() {
+    return this.mailService.sendMail(
+      '1483853871@qq.com',
+      '您好',
+      '这是异步邮件',
+    );
+  }
 
   @Post('register')
   @ApiOperation({ summary: '用户注册' })
@@ -56,4 +69,6 @@ export class UserController {
   remove(@Param('id') id: string) {
     return this.userService.remove(+id);
   }
+
+  
 }

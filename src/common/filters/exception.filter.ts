@@ -40,7 +40,8 @@ export class GlobalExceptionFilter implements ExceptionFilter {
           code = RESPONSE_CODE.SERVER_ERROR;
       }
     }
-
+     // 🔥 关键：强制打印完整错误栈
+    console.error('❌ GLOBAL ERROR:', exception);
     // 最终统一格式
     res.status(HttpStatus.OK).json({
       code,

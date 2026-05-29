@@ -12,6 +12,8 @@ import { UploadModule } from './upload/upload.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { RedisModule } from './redis/redis.module';
 import { LoggerMiddleware } from './middleware/logger.middleware';
+import { BullModule } from '@nestjs/bullmq';
+import { MailModule } from './mail/mail.module';
 @Module({
   imports: [
     // MySQL + TypeORM
@@ -40,6 +42,14 @@ import { LoggerMiddleware } from './middleware/logger.middleware';
     UploadModule,
     ScheduleModule.forRoot(),
     RedisModule,
+     // 连接 Redis 并开启消息队列
+    BullModule.forRoot({
+      connection: {
+        host: '127.0.0.1',
+        port: 6379,
+      },
+    }),
+    MailModule,
   ],
   controllers: [AppController],
   providers: [AppService],
