@@ -52,7 +52,8 @@ async function bootstrap() {
   // 全局拦截器、过滤器
   app.useGlobalInterceptors(new ResponseInterceptor());
   app.useGlobalFilters(new GlobalExceptionFilter());
-  await app.listen(3000);
+  const port = process.env.PORT || 3000;
+  await app.listen(port);
   console.log('服务启动：http://localhost:3000');
   console.log('API 文档：http://localhost:3000/api');
 }
