@@ -4,7 +4,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { LoginDto } from './dto/login.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-
+import { AdminGuard } from '../auth/admin.guard'; // 引入
 // 👇 加这一行！
 import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
 
@@ -50,7 +50,7 @@ export class UserController {
     return this.userService.update(+id, dto);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, AdminGuard)
   @Delete(':id')
   @ApiOperation({ summary: '删除用户（管理员）' })
   remove(@Param('id') id: string) {

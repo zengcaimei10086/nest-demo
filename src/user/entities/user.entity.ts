@@ -32,4 +32,8 @@ export class User {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  // 👇 加这一行：角色，默认是普通用户
+  @Column({ default: 'user' })
+  role: string; // user | admin
 }
