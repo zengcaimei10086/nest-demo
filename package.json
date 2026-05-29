@@ -37,6 +37,7 @@
     "ioredis": "^5.11.0",
     "multer": "^2.1.1",
     "mysql2": "^3.22.4",
+    "mysqldump": "^3.2.0",
     "nest-winston": "^1.10.2",
     "nodemailer": "^8.0.9",
     "passport": "^0.7.0",
