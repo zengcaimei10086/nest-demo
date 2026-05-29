@@ -2,13 +2,13 @@ import { Injectable, Logger } from '@nestjs/common';
 import * as mysqldump from 'mysqldump';
 import * as path from 'path';
 import * as fs from 'fs';
-
+import { ConfigService } from '@nestjs/config';
 @Injectable()
 export class BackupService {
   private readonly logger = new Logger(BackupService.name);
   private readonly backupDir = path.join(__dirname, '../../backups');
 
-  constructor() {
+  constructor(private configService: ConfigService) {
     if (!fs.existsSync(this.backupDir)) {
       fs.mkdirSync(this.backupDir, { recursive: true });
     }
@@ -20,13 +20,18 @@ export class BackupService {
     const filePath = path.join(this.backupDir, fileName);
 
     try {
+      // 提供默认值，类型自动为 string
+      const host = this.configService.get<string>('DB_HOST') || 'localhost';
+      const user = this.configService.get<string>('DB_USER') || 'root';
+      const password = this.configService.get<string>('DB_PASSWORD') || '';
+      const database = this.configService.get<string>('DB_NAME') || 'nest_db';
       // 正确调用 mysqldump
       await mysqldump.default({
         connection: {
-          host: 'localhost',
-          user: 'zengcaimei',
-          password: '123456', // 改成你自己的
-          database: 'nest_db', // 改成你自己的
+          host,
+          user,
+          password,
+          database,
         },
         dumpToFile: filePath,
       });

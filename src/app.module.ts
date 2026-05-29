@@ -17,20 +17,32 @@ import { MailModule } from './mail/mail.module';
 import { TaskService } from './task/task.service';
 import { BackupService } from './task/backup.service';
 import { CleanService } from './task/clean.service';
-
+import { ConfigModule } from '@nestjs/config';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
+// 根据 NODE_ENV 选文件
+const envFilePath = `.env.${process.env.NODE_ENV || 'development'}`;
 @Module({
   imports: [
+    // 配置静态资源，指向 public 目录
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', 'public'),
+    }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath, // 动态：.env.development / .env.test / .env.production
+    }),
     // MySQL + TypeORM
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'localhost',
-      port: 3306,
-      username: 'zengcaimei', // 改成你自己的
-      password: '123456', // 改成你自己的
-      database: 'nest_db', // 先手动建库：nest_db
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT),
+      username: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME, // 先手动建库：nest_db
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
-      synchronize: true, // 开发环境 true，自动建表
-      logging: false,
+      synchronize: false, // 开发环境 true，自动建表
+      logging: true,
     }),
 
     // JWT 全局配置
